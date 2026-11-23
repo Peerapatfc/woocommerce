@@ -1,0 +1,4 @@
+Significance: patch
+Type: fix
+
+Return a user ID instead of a user object when authenticating WooCommerce.com requests, avoiding PHP warnings from security plugins.

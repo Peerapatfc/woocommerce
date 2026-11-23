@@ -153,10 +153,7 @@ class WC_WCCOM_Site_Test extends WC_Unit_Test_Case {
 		$this->simulate_request( '/wp-json/wccom-site/v3/status', false );
 		$this->sign_request_for_connected_site( $user_id, '/wp-json/wccom-site/v3/status' );
 
-		$user = self::with_rest_route_context( null, fn() => WC_WCCOM_Site::authenticate_wccom( false ) );
-
-		$this->assertInstanceOf( WP_User::class, $user );
-		$this->assertSame( $user_id, $user->ID );
+		$this->assertSame( $user_id, self::with_rest_route_context( null, fn() => WC_WCCOM_Site::authenticate_wccom( false ) ) );
 	}
 
 	/**
@@ -253,8 +250,8 @@ class WC_WCCOM_Site_Test extends WC_Unit_Test_Case {
 		$this->simulate_request( $received_uri, true );
 		$this->sign_request_for_connected_site( $user_id, $signed_uri );
 
-		$user = self::with_rest_route_context( $route, fn() => WC_WCCOM_Site::authenticate_wccom( false ) );
+		$result = self::with_rest_route_context( $route, fn() => WC_WCCOM_Site::authenticate_wccom( false ) );
 
-		$this->assertSame( $expected, $user instanceof WP_User && $user_id === $user->ID );
+		$this->assertSame( $expected, $user_id === $result );
 	}
 }
